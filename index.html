@@ -3,62 +3,212 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Linux Cake | Rice Customizer</title>
+  <title>Linux Cake 🎂 — Bake Your Own Linux Desktop</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="app-container">
-    <header class="app-header">
-      <h1>Linux Cake</h1>
-      <p>Bake your custom desktop environment and add your favorite rice sprinkles.</p>
-    </header>
 
-    <main class="cake-stage">
-      <!-- Interactive Canvas / Display Area -->
-      <div id="cake-display" class="cake-display">
-        <div id="cake-base" class="layer base"></div>
-        <div id="cake-frosting" class="layer frosting"></div>
-        <div id="cake-sprinkles" class="layer sprinkles"></div>
-      </div>
+  <div id="splatter-layer"></div>
 
-      <!-- Controls Panel -->
-      <section class="controls-panel" aria-label="Customization Controls">
-        <div class="control-group">
-          <h2>1. Base Distro</h2>
-          <div id="distro-options" class="button-grid">
-            <button type="button" data-distro="arch">Arch</button>
-            <button type="button" data-distro="debian">Debian</button>
-            <button type="button" data-distro="fedora">Fedora</button>
-            <button type="button" data-distro="gentoo">Gentoo</button>
+  <!-- Top Desktop Bar -->
+  <header class="top-bar">
+    <div class="brand">
+      <span class="cake-badge">🍰</span>
+      <span>Linux Cake</span>
+      <span class="mode-pill" id="mode-pill">Quest Mode</span>
+    </div>
+    <div class="status-pills">
+      <span class="pill pill-pink" id="progress-pill">Step 1 / 6</span>
+      <span class="pill pill-sky" id="flavor-pill">Frosting: Classic Vanilla</span>
+      <span class="pill pill-lime" id="clock">12:00 PM</span>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="desktop-grid">
+    <!-- Left Column: Recipe Quest + Live Cake Preview -->
+    <div class="left-stack">
+      <section class="window recipe-window">
+        <div class="window-header header-pink">
+          <div class="window-dots">
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-lime"></span>
+            <span class="dot dot-sky"></span>
+          </div>
+          <span class="window-title" id="recipe-window-title">📜 Banquet Recipe Card</span>
+          <span class="window-tag" id="recipe-window-tag">Level 1</span>
+        </div>
+
+        <div class="window-body" id="quest-view">
+          <div class="step-badge" id="step-badge">STEP 1 OF 6 • ORIENTATION</div>
+          <h2 class="step-title" id="step-title">Look Around the Banquet Table</h2>
+          <p class="step-story" id="step-story">
+            Before tossing frosting, you need to know where you're standing! In Linux, every terminal session starts inside a folder. Let's check your location and peek at hidden ingredients.
+          </p>
+
+          <div class="middle-knowledge">
+            <strong>💡 The "Middle Knowledge":</strong>
+            <p id="step-explanation">
+              <code>pwd</code> stands for <em>Print Working Directory</em> (where am I?), and <code>ls -la</code> lists <em>all</em> files—even secret dotfiles starting with a dot (<code>.</code>).
+            </p>
+          </div>
+
+          <div class="task-box">
+            <div class="task-label">🎯 Your Turn — Type in the Terminal:</div>
+            <div class="command-checklist" id="command-checklist"></div>
+          </div>
+
+          <div class="recipe-actions">
+            <button class="btn btn-sky" id="hint-btn" onclick="pasteHint()">✨ Paste Next Command</button>
+            <button class="btn btn-yellow" id="recipe-card-btn" style="display:none;" onclick="openRecipeModal()">🎂 View Recipe Card</button>
           </div>
         </div>
 
-        <div class="control-group">
-          <h2>2. Window Manager Frosting</h2>
-          <div id="wm-options" class="button-grid">
-            <button type="button" data-wm="hyprland">Hyprland</button>
-            <button type="button" data-wm="i3">i3wm</button>
-            <button type="button" data-wm="sway">Sway</button>
-            <button type="button" data-wm="kde">KDE Plasma</button>
-          </div>
-        </div>
+        <!-- Open Kitchen Free-Play View -->
+        <div class="window-body" id="freeplay-view" style="display:none;">
+          <div class="step-badge" style="background:#A3E635; color:#1E3A8A;">🎉 OPEN KITCHEN UNLOCKED</div>
+          <h2 class="step-title">Free-Play Sprinkle Lab</h2>
+          <p class="step-story">
+            Your cake is baked! Experiment freely in the terminal—your gentle <strong>"Oops!" Coach</strong> is active if you make a typo, and your live cake updates as you edit files.
+          </p>
 
-        <div class="control-group">
-          <h2>3. Rice Sprinkles</h2>
-          <div id="sprinkle-options" class="button-grid">
-            <button type="button" data-sprinkle="waybar">Waybar</button>
-            <button type="button" data-sprinkle="neofetch">Neofetch</button>
-            <button type="button" data-sprinkle="cava">Cava</button>
-            <button type="button" data-sprinkle="rofi">Rofi</button>
+          <div class="middle-knowledge">
+            <strong>🧪 Fun Things to Try:</strong>
+            <ul class="freeplay-list">
+              <li><code>echo "rainbow hearts" >> sprinkles.txt</code> — Add more toppings</li>
+              <li><code>cat sprinkles.txt</code> — Read your full sprinkle mix</li>
+              <li><code>nano frosting.conf</code> — Switch frosting flavors anytime</li>
+              <li><code>./bake.sh</code> — Re-open & copy your Recipe Card</li>
+            </ul>
           </div>
-        </div>
 
-        <div class="action-bar">
-          <button type="button" id="randomize-btn">Randomize Rice</button>
-          <button type="button" id="reset-btn">Reset Cake</button>
+          <div class="recipe-actions">
+            <button class="btn btn-yellow" onclick="openRecipeModal()">🎂 View Recipe Card</button>
+            <button class="btn btn-sky" onclick="resetQuest()">🔄 Replay Quest</button>
+          </div>
         </div>
       </section>
-    </main>
+
+      <!-- Live Visual Cake Preview Widget -->
+      <section class="window cake-window">
+        <div class="window-header header-sky">
+          <div class="window-dots">
+            <span class="dot dot-pink"></span>
+            <span class="dot dot-yellow"></span>
+          </div>
+          <span class="window-title">🎂 Live Cake Preview</span>
+          <span class="window-tag" id="cake-stage-tag">Empty Table</span>
+        </div>
+        <div class="cake-stage">
+          <div class="cake-canvas" id="cake-canvas">
+            <!-- Candles -->
+            <div class="cake-candles" id="cake-candles">
+              <div class="candle"><span class="flame"></span></div>
+              <div class="candle"><span class="flame"></span></div>
+              <div class="candle"><span class="flame"></span></div>
+            </div>
+            <!-- Sprinkles Overlay -->
+            <div class="cake-sprinkles" id="cake-sprinkles"></div>
+            <!-- Frosting Layer -->
+            <div class="cake-frosting" id="cake-frosting">
+              <div class="frosting-drips">
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <!-- Sponge Layer -->
+            <div class="cake-sponge" id="cake-sponge">
+              <div class="sponge-filling"></div>
+            </div>
+            <!-- Cake Plate -->
+            <div class="cake-plate" id="cake-plate"></div>
+          </div>
+          <div class="cake-caption" id="cake-caption">Run <code>pwd</code> & <code>ls -la</code> to set down your plate!</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Right Window: Frosting Terminal -->
+    <section class="window terminal-window" id="terminal-window">
+      <div class="window-header header-blue">
+        <div class="window-dots">
+          <span class="dot dot-pink"></span>
+          <span class="dot dot-yellow"></span>
+          <span class="dot dot-lime"></span>
+        </div>
+        <span class="window-title" style="color:#FFF9F2;">🧁 Frosting Terminal — bash</span>
+        <span class="window-tag" id="cwd-badge">~</span>
+      </div>
+
+      <!-- Gentle Oops Banner -->
+      <div class="oops-banner" id="oops-banner">
+        <span class="oops-splat">💥 Oops!</span>
+        <span id="oops-text">Missed the bowl a tiny bit — try <code>ls</code>!</span>
+      </div>
+
+      <div class="terminal-body" id="terminal-output" onclick="focusInput()">
+        <div class="welcome-ascii">
+  _     _                    ____      _        
+ | |   (_)_ __  _   ___  __ / ___|__ _| | _____ 
+ | |   | | '_ \| | | \ \/ /| |   / _` | |/ / _ \
+ | |___| | | | | |_| |>  < | |__| (_| |   <  __/
+ |_____|_|_| |_|\__,_/_/\_\ \____\__,_|_|\_\___|
+        </div>
+        <div class="term-line info">✨ Welcome to the Neverland Kitchen! Type commands below to bake your OS.</div>
+        <div class="term-line muted">Tip: Type <code>help</code> anytime or click "Paste Next Command" on the left.</div>
+        <br>
+      </div>
+
+      <div class="terminal-input-row" onclick="focusInput()">
+        <span class="prompt" id="terminal-prompt">baker@linuxcake ~ 🧁 $</span>
+        <input type="text" id="terminal-input" autocomplete="off" spellcheck="false" placeholder="type a command here..." autofocus>
+      </div>
+
+      <!-- Inline Nano Editor Overlay -->
+      <div class="nano-overlay" id="nano-overlay" style="display:none;">
+        <div class="nano-bar">
+          <span>GNU nano 7.2</span>
+          <span id="nano-filename">frosting.conf</span>
+          <span>Modified</span>
+        </div>
+        <div class="nano-preset-bar">
+          <span>Quick Flavor Presets:</span>
+          <button type="button" class="preset-chip" onclick="applyFlavorPreset('hook-chaos')">🌈 Hook Chaos</button>
+          <button type="button" class="preset-chip" onclick="applyFlavorPreset('bubblegum-moon')">🌙 Bubblegum Moon</button>
+          <button type="button" class="preset-chip" onclick="applyFlavorPreset('electric-sky')">⭐ Electric Sky</button>
+        </div>
+        <textarea id="nano-textarea" spellcheck="false"></textarea>
+        <div class="nano-help">
+          <button type="button" class="nano-btn" onclick="saveNano()">^O Save & Apply Frosting</button>
+          <button type="button" class="nano-btn nano-cancel" onclick="closeNano()">^X Exit</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Ko-fi Creator Tip Banner -->
+  <footer class="kofi-banner">
+    <a href="https://ko-fi.com/byskate" target="_blank" rel="noopener noreferrer">
+      💖 LIKE THIS? TIPPING THE CREATOR HELPS HER MAINTAIN AND MAKE MORE (ko-fi.com/byskate) ✨
+    </a>
+  </footer>
+
+  <!-- Shareable Recipe Card Modal -->
+  <div class="modal-backdrop" id="recipe-modal" style="display:none;">
+    <div class="recipe-modal-card">
+      <div class="modal-header">
+        <span>🎂 YOUR LINUX CAKE RECIPE CARD</span>
+        <button class="close-modal" onclick="closeRecipeModal()">✕</button>
+      </div>
+      <div class="modal-content">
+        <p class="modal-intro">You built your environment from scratch! Copy your custom sprinkle config or share your build:</p>
+        <pre class="recipe-code" id="recipe-export-code"></pre>
+        <div class="modal-actions">
+          <button class="btn btn-pink" onclick="copyRecipe()">📋 Copy Recipe Config</button>
+          <button class="btn btn-lime" onclick="closeRecipeModal()">🧁 Keep Playing in Open Kitchen</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script src="script.js"></script>
