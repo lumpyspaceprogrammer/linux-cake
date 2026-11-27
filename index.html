@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linux Cake | Rice Customizer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <h1>Linux Cake</h1>
+      <p>Bake your custom desktop environment and add your favorite rice sprinkles.</p>
+    </header>
+
+    <main class="cake-stage">
+      <!-- Interactive Canvas / Display Area -->
+      <div id="cake-display" class="cake-display">
+        <div id="cake-base" class="layer base"></div>
+        <div id="cake-frosting" class="layer frosting"></div>
+        <div id="cake-sprinkles" class="layer sprinkles"></div>
+      </div>
+
+      <!-- Controls Panel -->
+      <section class="controls-panel" aria-label="Customization Controls">
+        <div class="control-group">
+          <h2>1. Base Distro</h2>
+          <div id="distro-options" class="button-grid">
+            <button type="button" data-distro="arch">Arch</button>
+            <button type="button" data-distro="debian">Debian</button>
+            <button type="button" data-distro="fedora">Fedora</button>
+            <button type="button" data-distro="gentoo">Gentoo</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <h2>2. Window Manager Frosting</h2>
+          <div id="wm-options" class="button-grid">
+            <button type="button" data-wm="hyprland">Hyprland</button>
+            <button type="button" data-wm="i3">i3wm</button>
+            <button type="button" data-wm="sway">Sway</button>
+            <button type="button" data-wm="kde">KDE Plasma</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <h2>3. Rice Sprinkles</h2>
+          <div id="sprinkle-options" class="button-grid">
+            <button type="button" data-sprinkle="waybar">Waybar</button>
+            <button type="button" data-sprinkle="neofetch">Neofetch</button>
+            <button type="button" data-sprinkle="cava">Cava</button>
+            <button type="button" data-sprinkle="rofi">Rofi</button>
+          </div>
+        </div>
+
+        <div class="action-bar">
+          <button type="button" id="randomize-btn">Randomize Rice</button>
+          <button type="button" id="reset-btn">Reset Cake</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
