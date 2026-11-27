@@ -502,4 +502,117 @@ function unlockFreePlay() {
   document.getElementById("quest-view").style.display = "none";
   document.getElementById("freeplay-view").style.display = "block";
   document.getElementById("recipe-window-title").textContent = "🍰 Open Kitchen Sandbox";
-  document.getElem
+  document.getElementById("recipe-window-tag").textContent = "Free Play";
+}
+
+function openRecipeModal() {
+  const summaryEl = document.getElementById("recipe-summary");
+  if (summaryEl) {
+    const kitchenDir = fs["~"]?.children?.kitchen?.children || {};
+    const sprinklesText = kitchenDir["sprinkles.txt"]?.content || "stars, moons, pearls";
+    summaryEl.innerHTML = `
+      <p><strong>Flavor:</strong> ${cakeConfig.flavor}</p>
+      <p><strong>Prompt Badge:</strong> ${cakeConfig.promptIcon}</p>
+      <p><strong>Frosting Hex:</strong> <code>${cakeConfig.frostingColor}</code></p>
+      <p><strong>Toppings:</strong> ${sprinklesText}</p>
+    `;
+  }
+  const modal = document.getElementById("recipe-modal");
+  if (modal) modal.style.display = "flex";
+}
+
+function closeRecipeModal() {
+  const modal = document.getElementById("recipe-modal");
+  if (modal) modal.style.display = "none";
+  focusInput();
+}
+
+function resetGame() {
+  fs = defaultFS();
+  cwd = ["~"];
+  cmdHistory = [];
+  historyIndex = -1;
+  freePlayMode = false;
+  currentStep = 0;
+
+  cakeConfig = {
+    flavor: "classic-vanilla",
+    promptIcon: "🧁",
+    frostingColor: "#F8A5C2",
+    sprinkles: []
+  };
+
+  steps.forEach(step => {
+    step.completed = step.completed.map(() => false);
+  });
+
+  ["cake-plate", "cake-sponge", "cake-frosting", "cake-candles"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove("visible");
+  });
+
+  const frostingEl = document.getElementById("cake-frosting");
+  if (frostingEl) frostingEl.style.background = cakeConfig.frostingColor;
+
+  const sprinklesEl = document.getElementById("cake-sprinkles");
+  if (sprinklesEl) sprinklesEl.innerHTML = "";
+
+  const splatterEl = document.getElementById("splatter-layer");
+  if (splatterEl) splatterEl.innerHTML = "";
+
+  document.getElementById("cake-stage-tag").textContent = "Empty Table";
+  document.getElementById("cake-caption").innerHTML = "🍽️ Run your first commands to set the table!";
+  document.getElementById("flavor-pill").textContent = `Frosting: ${cakeConfig.flavor}`;
+  document.getElementById("mode-pill").textContent = "Quest Mode";
+  document.getElementById("mode-pill").style.background = "";
+  document.getElementById("quest-view").style.display = "block";
+  document.getElementById("freeplay-view").style.display = "none";
+  document.getElementById("recipe-window-title").textContent = "📜 Recipe Quest";
+  document.getElementById("terminal-output").innerHTML = "";
+
+  closeRecipeModal();
+  hideOops();
+  updatePrompt();
+  renderQuestUI();
+  printLine("🍰 Welcome to Linux Cake! Type 'help' or follow Step 1 to start baking.", "info");
+  focusInput();
+}
+
+function focusInput() {
+  const input = document.getElementById("terminal-input");
+  if (input) input.focus();
+}
+
+// Terminal Input & Command History Listeners
+document.addEventListener("DOMContentLoaded", () => {
+  const input = document.getElementById("terminal-input");
+  if (input) {
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        const val = input.value;
+        input.value = "";
+        handleCommand(val);
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        if (historyIndex > 0) {
+          historyIndex--;
+          input.value = cmdHistory[historyIndex];
+        }
+      } else if (e.key === "ArrowDown") {
+        e.preventDefault();
+        if (historyIndex < cmdHistory.length - 1) {
+          historyIndex++;
+          input.value = cmdHistory[historyIndex];
+        } else {
+          historyIndex = cmdHistory.length;
+          input.value = "";
+        }
+      }
+    });
+  }
+
+  updatePrompt();
+  renderQuestUI();
+  printLine("🍰 Welcome to Linux Cake! Type 'help' or follow Step 1 to start baking.", "info");
+  focusInput();
+});
