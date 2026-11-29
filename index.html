@@ -1,31 +1,285 @@
-Here is the complete, compact version of index.html inside a single code block so you can copy and paste it cleanly without anything getting cut off.
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linux Cake Terminal</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background-color: #13091f;
+      color: #f8f0ff;
+      font-family: "Courier New", Courier, monospace;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+    h1 {
+      color: #ff79c6;
+      font-size: 1.4rem;
+      text-align: center;
+      text-shadow: 0 0 8px rgba(255, 121, 198, 0.5);
+    }
+    .panel {
+      background: #1e1130;
+      border: 2px solid #bd93f9;
+      border-radius: 8px;
+      padding: 14px;
+    }
+    .layers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .layer-badge {
+      background: #2c1a47;
+      border: 1px solid #6272a4;
+      color: #8be9fd;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      opacity: 0.4;
+      transition: all 0.25s ease;
+    }
+    .layer-badge.on {
+      opacity: 1;
+      border-color: #50fa7b;
+      background: #1c3829;
+      color: #50fa7b;
+      font-weight: bold;
+    }
+    #done {
+      display: none;
+      margin-top: 10px;
+      padding: 10px;
+      background: #381c36;
+      border: 1px solid #ff79c6;
+      color: #ff79c6;
+      border-radius: 6px;
+      text-align: center;
+      font-weight: bold;
+    }
+    #done.on {
+      display: block;
+    }
+    #out {
+      min-height: 180px;
+      max-height: 260px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      margin-bottom: 12px;
+      color: #f8f8f2;
+    }
+    .ok { color: #50fa7b; }
+    .warn { color: #ffb86c; }
+    .info { color: #8be9fd; }
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #12081c;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid #ff79c6;
+    }
+    #prompt {
+      color: #50fa7b;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+    input {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 1rem;
+      width: 100%;
+      outline: none;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    button {
+      background: #2c1a47;
+      color: #ff79c6;
+      border: 1px solid #ff79c6;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    button:active {
+      background: #ff79c6;
+      color: #13091f;
+    }
+    .cheat-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      border-bottom: 1px dashed #44475a;
+      font-size: 0.85rem;
+    }
+    .cheat-item:last-child {
+      border-bottom: none;
+    }
+  </style>
+</head>
+<body>
 
-html
+  <h1>🎂 Linux Cake Bakery</h1>
 
-<!DOCTYPE html> <html lang="en"> <head> <meta charset="UTF-8" /> <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <title>Linux Cake 🍰</title> <style> * { box-sizing: border-box; font-family: system-ui, sans-serif; } body { margin: 0; background: #ffe6f0; color: #2b213a; display: flex; justify-content: center; padding: 14px; } .app { width: 100%; max-width: 520px; background: #fff9fc; border: 4px solid #ff66b2; border-radius: 22px; padding: 16px; } .top { display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #ff66b2; padding-bottom: 8px; margin-bottom: 12px; } .top h1 { margin: 0; font-size: 1.35rem; color: #3b5bdb; } .badge { background: #e60073; color: #fff; padding: 4px 12px; border-radius: 99px; font-weight: bold; font-size: 0.85rem; } .reset { font-size: 0.75rem; color: #e60073; text-decoration: underline; cursor: pointer; display: block; text-align: right; margin-top: 3px; } .card { background: #fff; border: 2px solid #f3d9fa; border-radius: 14px; padding: 12px; margin-bottom: 12px; } .m-title { display: flex; align-items: center; gap: 8px; font-weight: 700; color: #3b5bdb; margin-bottom: 6px; } .num { background: #e60073; color: #fff; width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.8rem; } .pill { background: #d4f8d4; color: #1b4332; font-family: monospace; font-weight: bold; padding: 3px 10px; border-radius: 99px; border: 1px solid #95d5b2; cursor: pointer; } .irl { font-size: 0.84rem; font-style: italic; color: #5c5470; margin: 6px 0 0; } .stage { background: #fff0f6; border: 2px solid #ffadd2; border-radius: 14px; height: 135px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 12px; margin-bottom: 12px; } .plate { width: 170px; height: 9px; background: #ff85c0; border-radius: 50%; } .layer { display: none; } .layer.on { display: block; } .sponge { width: 136px; height: 24px; background: #f4c07a; border: 2px solid #c98a3e; border-radius: 6px; } .frost { width: 140px; height: 11px; background: #ff70a6; border-radius: 8px 8px 4px 4px; margin-bottom: -2px; } .toppings { font-size: 1.15rem; letter-spacing: 5px; margin-bottom: -3px; } .candle { font-size: 1.4rem; margin-bottom: -2px; } .term { background: #1a1b2e; color: #f8f8f2; border-radius: 14px; padding: 12px; font-family: monospace; } .out { height: 150px; overflow-y: auto; font-size: 0.86rem; line-height: 1.4; margin-bottom: 8px; white-space: pre-wrap; } .ok { color: #50fa7b; } .info { color: #8be9fd; } .warn { color: #f1fa8c; } .in-row { display: flex; gap: 6px; align-items: center; margin-bottom: 8px; } input { flex: 1; background: #282a45; border: 1px solid #44476a; color: #fff; padding: 7px 10px; border-radius: 8px; font-family: monospace; } .run { background: #e60073; color: #fff; border: none; padding: 7px 14px; border-radius: 8px; font-weight: bold; cursor: pointer; } .chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; } .chip { border: 1px solid #565a89; background: #282a45; color: #fff; padding: 4px 10px; border-radius: 99px; font-size: 0.8rem; cursor: pointer; font-family: monospace; } .chip.go { background: #d4f8d4; color: #1b4332; border-color: #95d5b2; font-weight: bold; } .dir { margin-left: auto; font-size: 0.78rem; color: #a9adc1; } .done { display: none; margin-top: 12px; } .done.on { display: block; } .note { background: #fff9db; border: 1px solid #fcc419; border-radius: 10px; padding: 8px 10px; font-size: 0.82rem; margin-bottom: 10px; } .rice { background: #fff; border: 2px solid #ffadd2; border-radius: 12px; padding: 10px; margin-bottom: 8px; } .r-top { display: flex; justify-content: space-between; font-weight: bold; color: #3b5bdb; margin-bottom: 5px; font-size: 0.9rem; } .copy { background: #e60073; color: #fff; border: none; padding: 3px 10px; border-radius: 99px; font-size: 0.78rem; cursor: pointer; } .snip { background: #1a1b2e; color: #f8f8f2; padding: 6px 8px; border-radius: 6px; font-family: monospace; font-size: 0.8rem; overflow-x: auto; } </style> </head> <body> <div class="app"> <div class="top"> <h1>🍰 LINUX CAKE</h1> <div> <span class="badge" id="badge">Step 1/6</span> <span class="reset" onclick="resetGame()">reset</span> </div> </div> <div class="card"> <div class="m-title"><span class="num" id="sNum">1</span><span id="mHead">See what's in the kitchen!</span></div> <div>Try: <button class="pill" id="sPill" onclick="runStep()">ls</button> tap it to run 👆</div> <p class="irl" id="irl">Why it matters IRL: Listing files is the first thing you do in any real terminal.</p> </div> <div class="stage"> <div class="layer candle" id="l6">🕯️</div> <div class="layer toppings" id="l4">🍓🤍🍓</div> <div class="layer frost" id="l5"></div> <div class="layer sponge" id="l3"></div> <div class="layer frost" id="l2"></div> <div class="layer sponge" id="l1"></div> <div class="plate"></div> </div> <div class="term"> <div class="out" id="out">🍰 Welcome to Linux Cake! Nothing real runs here. 💡 Tip: Type 'help' anytime to see commands (just like real Linux!). You're in /kitchen. Type a command or tap a chip below.</div> <div class="in-row"> <span class="ok">$</span> <input id="inp" placeholder="type a command..." onkeydown="if(event.key==='Enter')send()" /> <button class="run" onclick="send()">Run ➤</button> </div> <div class="chips"> <button class="chip go" id="cGo" onclick="runStep()">▶ ls</button> <button class="chip" onclick="hint()">💡 hint</button> <button class="chip" onclick="run('help')">❓ help</button> <span class="dir" id="dir">/kitchen</span> </div> </div> <div class="done" id="done"> <h2 style="text-align:center;color:#3b5bdb;margin:8px 0;">🎉 YOUR CAKE IS BAKED!</h2> <p style="text-align:center;font-size:0.88rem;">You earned <b>SPRINKLES</b> — real commands to rice Linux IRL.</p> <div class="note">⚠️ Run these in your REAL terminal. Never paste commands you don't understand!</div> <div class="rice"><div class="r-top"><span>🖥️ 1. Fastfetch</span><button class="copy" onclick="cp('sudo apt install fastfetch && fastfetch',this)">Copy</button></div><div class="snip">sudo apt install fastfetch && fastfetch</div></div> <div class="rice"><div class="r-top"><span>🚀 2. Starship Prompt</span><button class="copy" onclick="cp('curl -sS https://starship.rs | sh',this)">Copy</button></div><div class="snip">curl -sS https://starship.rs | sh</div></div> <div class="rice"><div class="r-top"><span>🍰 3. Cake Prompt (PS1)</span><button class="copy" onclick="cp('echo \'PS1=\"🍰 \\u@\\h \\w \\$ \"\' >> ~/.bashrc && source ~/.bashrc',this)">Copy</button></div><div class="snip">echo 'PS1="🍰 \u@\h \w \$ "' >> ~/.bashrc && source ~/.bashrc</div></div> </div> </div> <script> const steps = [ { h: "See what's in the kitchen!", c: "ls", irl: "Why it matters IRL: Listing files is the first thing you do in any real terminal.", hint: "Type ls ('list') to see folders and files.", msg: "pantry/ recipes/ recipe.txt\n✅ Step 1 complete! Bottom sponge added!" }, { h: "Walk into the pantry", c: "cd pantry", irl: "Why it matters IRL: cd moves you between folders, like walking between rooms.", hint: "Type cd pantry to enter the pantry folder.", msg: "📁 Now in /kitchen/pantry\n✅ Step 2 complete! Pink frosting added!" }, { h: "Peek at the pantry shelves", c: "ls", irl: "Why it matters IRL: ls again — now you see the ingredients up close.", hint: "Type ls to inspect the pantry contents.", msg: "flour.txt sugar.txt eggs.txt butter.txt\n✅ Step 3 complete! Second sponge added!" }, { h: "Head back to the kitchen", c: "cd ..", irl: "Why it matters IRL: .. means 'parent folder' — the quick way back up.", hint: "Type cd .. (with a space before the two dots).", msg: "📁 Now in /kitchen\n✅ Step 4 complete! Strawberries & dollops added!" }, { h: "Read the secret recipe", c: "cat recipe.txt", irl: "Why it matters IRL: cat prints a file's contents — great for reading configs.", hint: "Type cat recipe.txt to read the recipe.", msg: "🍰 RECIPE: 1 cup flour, 2 eggs, 1/2 cup sugar, pinch of love\n✅ Step 5 complete! Top frosting added!" }, { h: "Bake the cake!", c: "./bake.sh", irl: "Why it matters IRL: Running a script is how real Linux automates tasks.", hint: "Type ./bake.sh to run the baking script.", msg: "🔥 Baking at 180C... Ding! Candle lit!\n🎉 Lesson complete! Scroll down for Sprinkles!" } ]; let idx = 0, cwd = "/kitchen"; const out = document.getElementById("out"), inp = document.getElementById("inp"); function log(t, cls="") { const d = document.createElement("div"); if(cls) d.className = cls; d.textContent = t; out.appendChild(d); out.scrollTop = out.scrollHeight; } function ui() { if (idx >= steps.length) { document.getElementById("badge").textContent = "Step 6/6"; document.getElementById("done").classList.add("on"); return; } const s = steps[idx]; document.getElementById("badge").textContent = `Step ${idx+1}/6`; document.getElementById("sNum").textContent = idx+1; document.getElementById("mHead").textContent = s.h; document.getElementById("sPill").textContent = s.c; document.getElementById("cGo").textContent = `▶ ${s.c}`; document.getElementById("irl").textContent = s.irl; document.getElementById("dir").textContent = cwd; } function runStep() { if (idx < steps.length) run(steps[idx].c); } function hint() { if (idx < steps.length) log(`💡 Hint: ${steps[idx].hint}`, "warn"); } function send() { const v = inp.value.trim(); if (!v) return; inp.value = ""; run(v); } function run(raw) { const c = raw.trim(); log(`${cwd} $ ${c}`); if (c === "help") { 
+  <div class="panel">
+    <div><strong>Cake Layers &amp; Sprinkles (Ricing Progress):</strong></div>
+    <div class="layers">
+      <div id="l1" class="layer-badge">1. Sponge Base (ls)</div>
+      <div id="l2" class="layer-badge">2. Pantry Check (cd)</div>
+      <div id="l3" class="layer-badge">3. Recipe Read (cat)</div>
+      <div id="l4" class="layer-badge">4. Kitchen Return (cd ..)</div>
+      <div id="l5" class="layer-badge">5. Frosting &amp; Sprinkles (./bake.sh)</div>
+    </div>
+    <div id="done">🎉 Cake Baked &amp; Riced! Your Linux setup is sweet!</div>
+  </div>
 
-Use code with caution.
+  <div class="panel">
+    <div id="out">🍰 Welcome to the Linux Kitchen! Type 'help' or tap a command chip below to start baking.</div>
+    
+    <div class="input-row">
+      <span id="prompt">/kitchen $</span>
+      <input type="text" id="cmd" placeholder="Type command here..." autocomplete="off" autocapitalize="none">
+    </div>
 
-log("Commands:\n ls - list files\n cd - change folder ('cd ..' goes back)\n cat - read a file\n ./bake.sh - run baking script\n clear - clear screen\n💡 IRL Tip: Add '--help' to any real Linux command (e.g. 'ls --help')!", "info");
-return;
-}
-if (c === "clear") { out.innerHTML = ""; return; }
-if (idx < steps.length && c === steps[idx].c) {
-log(steps[idx].msg, "ok");
-document.getElementById(l${idx+1}).classList.add("on");
-if (c === "cd pantry") cwd = "/kitchen/pantry";
-if (c === "cd ..") cwd = "/kitchen";
-idx++; ui();
-} else { log(Not expected right now. Try '${steps[idx]?.c || "help"}' or tap 'hint'!, "warn"); }
-}
-function cp(t, b) { navigator.clipboard.writeText(t); b.textContent = "Copied!"; setTimeout(() => b.textContent = "Copy", 1500); }
-function resetGame() {
-idx = 0; cwd = "/kitchen"; out.innerHTML = "🍰 Reset! Type 'help' or tap 'ls' to start.";
-for (let i=1; i<=6; i++) document.getElementById(l${i}).classList.remove("on");
-document.getElementById("done").classList.remove("on"); ui();
-}
-ui();
+    <div class="chips">
+      <button onclick="run('ls')">ls</button>
+      <button onclick="run('cd pantry')">cd pantry</button>
+      <button onclick="run('cat recipe.txt')">cat recipe.txt</button>
+      <button onclick="run('cd ..')">cd ..</button>
+      <button onclick="run('./bake.sh')">./bake.sh</button>
+      <button onclick="run('help')">help</button>
+      <button onclick="run('clear')">clear</button>
+      <button onclick="resetGame()">reset</button>
+    </div>
+  </div>
 
+  <div class="panel">
+    <div><strong>✨ Sprinkles Ricing Cheat Sheet:</strong></div>
+    <div class="cheat-item">
+      <span><code>ls</code> — List files in folder</span>
+      <button onclick="cp('ls', this)">Copy</button>
+    </div>
+    <div class="cheat-item">
+      <span><code>cd pantry</code> — Open pantry folder</span>
+      <button onclick="cp('cd pantry', this)">Copy</button>
+    </div>
+    <div class="cheat-item">
+      <span><code>cat recipe.txt</code> — Read recipe file</span>
+      <button onclick="cp('cat recipe.txt', this)">Copy</button>
+    </div>
+    <div class="cheat-item">
+      <span><code>cd ..</code> — Go back up one folder</span>
+      <button onclick="cp('cd ..', this)">Copy</button>
+    </div>
+    <div class="cheat-item">
+      <span><code>./bake.sh</code> — Run the bake script</span>
+      <button onclick="cp('./bake.sh', this)">Copy</button>
+    </div>
+  </div>
+
+  <script>
+    let idx = 0;
+    let cwd = "/kitchen";
+    const out = document.getElementById("out");
+    const cmdInput = document.getElementById("cmd");
+    const promptEl = document.getElementById("prompt");
+
+    const steps = [
+      { c: "ls", msg: "📁 Found: pantry/  bake.sh\n✅ Layer 1 added: Vanilla Sponge Base!" },
+      { c: "cd pantry", msg: "📂 Moved into /kitchen/pantry\n✅ Layer 2 added: Strawberry Filling!" },
+      { c: "cat recipe.txt", msg: "📜 recipe.txt: 'Mix 2 cups bash, 1 tsp root, and rainbow CSS sprinkles!'\n✅ Layer 3 added: Buttercream Frosting!" },
+      { c: "cd ..", msg: "📂 Returned to /kitchen\n✅ Layer 4 added: Neon Glaze!" },
+      { c: "./bake.sh", msg: "🔥 Running bake.sh... Compiling sprinkles... Done!\n✅ Layer 5 added: Cyber Sprinkles!" }
+    ];
+
+    function log(text, cls = "") {
+      const div = document.createElement("div");
+      if (cls) div.className = cls;
+      div.textContent = text;
+      out.appendChild(div);
+      out.scrollTop = out.scrollHeight;
+    }
+
+    function ui() {
+      promptEl.textContent = `${cwd} $`;
+      if (idx >= steps.length) {
+        document.getElementById("done").classList.add("on");
+      }
+    }
+
+    function run(raw) {
+      const c = raw.trim();
+      if (!c) return;
+      log(`${cwd} $ ${c}`);
+
+      if (c === "help") {
+        log("Commands:\n ls - list files\n cd - change folder ('cd ..' goes back)\n cat - read a file\n ./bake.sh - run baking script\n clear - clear screen\n💡 IRL Tip: Add '--help' to any real Linux command (e.g. 'ls --help')!", "info");
+        return;
+      }
+
+      if (c === "clear") {
+        out.innerHTML = "";
+        return;
+      }
+
+      if (idx < steps.length && c === steps[idx].c) {
+        log(steps[idx].msg, "ok");
+        document.getElementById(`l${idx + 1}`).classList.add("on");
+        if (c === "cd pantry") cwd = "/kitchen/pantry";
+        if (c === "cd ..") cwd = "/kitchen";
+        idx++;
+        ui();
+      } else {
+        const nextCmd = steps[idx] ? steps[idx].c : "reset";
+        log(`Not expected right now. Try '${nextCmd}' or tap 'help'!`, "warn");
+      }
+    }
+
+    function cp(t, b) {
+      navigator.clipboard.writeText(t);
+      b.textContent = "Copied!";
+      setTimeout(() => { b.textContent = "Copy"; }, 1500);
+    }
+
+    function resetGame() {
+      idx = 0;
+      cwd = "/kitchen";
+      out.innerHTML = "🍰 Reset! Type 'help' or tap 'ls' to start.";
+      for (let i = 1; i <= 5; i++) {
+        document.getElementById(`l${i}`).classList.remove("on");
+      }
+      document.getElementById("done").classList.remove("on");
+      ui();
+    }
+
+    cmdInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        run(cmdInput.value);
+        cmdInput.value = "";
+      }
+    });
   </script>
 </body>
 </html>
