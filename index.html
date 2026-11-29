@@ -1,216 +1,31 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Linux Cake 🎂 — Bake Your Own Linux Desktop</title>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
+Here is the complete, compact version of index.html inside a single code block so you can copy and paste it cleanly without anything getting cut off.
 
-  <div id="splatter-layer"></div>
+html
 
-  <!-- Top Desktop Bar -->
-  <header class="top-bar">
-    <div class="brand">
-      <span class="cake-badge">🍰</span>
-      <span>Linux Cake</span>
-      <span class="mode-pill" id="mode-pill">Quest Mode</span>
-    </div>
-    <div class="status-pills">
-      <span class="pill pill-pink" id="progress-pill">Step 1 / 6</span>
-      <span class="pill pill-sky" id="flavor-pill">Frosting: Classic Vanilla</span>
-      <span class="pill pill-lime" id="clock">12:00 PM</span>
-    </div>
-  </header>
+<!DOCTYPE html> <html lang="en"> <head> <meta charset="UTF-8" /> <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <title>Linux Cake 🍰</title> <style> * { box-sizing: border-box; font-family: system-ui, sans-serif; } body { margin: 0; background: #ffe6f0; color: #2b213a; display: flex; justify-content: center; padding: 14px; } .app { width: 100%; max-width: 520px; background: #fff9fc; border: 4px solid #ff66b2; border-radius: 22px; padding: 16px; } .top { display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #ff66b2; padding-bottom: 8px; margin-bottom: 12px; } .top h1 { margin: 0; font-size: 1.35rem; color: #3b5bdb; } .badge { background: #e60073; color: #fff; padding: 4px 12px; border-radius: 99px; font-weight: bold; font-size: 0.85rem; } .reset { font-size: 0.75rem; color: #e60073; text-decoration: underline; cursor: pointer; display: block; text-align: right; margin-top: 3px; } .card { background: #fff; border: 2px solid #f3d9fa; border-radius: 14px; padding: 12px; margin-bottom: 12px; } .m-title { display: flex; align-items: center; gap: 8px; font-weight: 700; color: #3b5bdb; margin-bottom: 6px; } .num { background: #e60073; color: #fff; width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.8rem; } .pill { background: #d4f8d4; color: #1b4332; font-family: monospace; font-weight: bold; padding: 3px 10px; border-radius: 99px; border: 1px solid #95d5b2; cursor: pointer; } .irl { font-size: 0.84rem; font-style: italic; color: #5c5470; margin: 6px 0 0; } .stage { background: #fff0f6; border: 2px solid #ffadd2; border-radius: 14px; height: 135px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 12px; margin-bottom: 12px; } .plate { width: 170px; height: 9px; background: #ff85c0; border-radius: 50%; } .layer { display: none; } .layer.on { display: block; } .sponge { width: 136px; height: 24px; background: #f4c07a; border: 2px solid #c98a3e; border-radius: 6px; } .frost { width: 140px; height: 11px; background: #ff70a6; border-radius: 8px 8px 4px 4px; margin-bottom: -2px; } .toppings { font-size: 1.15rem; letter-spacing: 5px; margin-bottom: -3px; } .candle { font-size: 1.4rem; margin-bottom: -2px; } .term { background: #1a1b2e; color: #f8f8f2; border-radius: 14px; padding: 12px; font-family: monospace; } .out { height: 150px; overflow-y: auto; font-size: 0.86rem; line-height: 1.4; margin-bottom: 8px; white-space: pre-wrap; } .ok { color: #50fa7b; } .info { color: #8be9fd; } .warn { color: #f1fa8c; } .in-row { display: flex; gap: 6px; align-items: center; margin-bottom: 8px; } input { flex: 1; background: #282a45; border: 1px solid #44476a; color: #fff; padding: 7px 10px; border-radius: 8px; font-family: monospace; } .run { background: #e60073; color: #fff; border: none; padding: 7px 14px; border-radius: 8px; font-weight: bold; cursor: pointer; } .chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; } .chip { border: 1px solid #565a89; background: #282a45; color: #fff; padding: 4px 10px; border-radius: 99px; font-size: 0.8rem; cursor: pointer; font-family: monospace; } .chip.go { background: #d4f8d4; color: #1b4332; border-color: #95d5b2; font-weight: bold; } .dir { margin-left: auto; font-size: 0.78rem; color: #a9adc1; } .done { display: none; margin-top: 12px; } .done.on { display: block; } .note { background: #fff9db; border: 1px solid #fcc419; border-radius: 10px; padding: 8px 10px; font-size: 0.82rem; margin-bottom: 10px; } .rice { background: #fff; border: 2px solid #ffadd2; border-radius: 12px; padding: 10px; margin-bottom: 8px; } .r-top { display: flex; justify-content: space-between; font-weight: bold; color: #3b5bdb; margin-bottom: 5px; font-size: 0.9rem; } .copy { background: #e60073; color: #fff; border: none; padding: 3px 10px; border-radius: 99px; font-size: 0.78rem; cursor: pointer; } .snip { background: #1a1b2e; color: #f8f8f2; padding: 6px 8px; border-radius: 6px; font-family: monospace; font-size: 0.8rem; overflow-x: auto; } </style> </head> <body> <div class="app"> <div class="top"> <h1>🍰 LINUX CAKE</h1> <div> <span class="badge" id="badge">Step 1/6</span> <span class="reset" onclick="resetGame()">reset</span> </div> </div> <div class="card"> <div class="m-title"><span class="num" id="sNum">1</span><span id="mHead">See what's in the kitchen!</span></div> <div>Try: <button class="pill" id="sPill" onclick="runStep()">ls</button> tap it to run 👆</div> <p class="irl" id="irl">Why it matters IRL: Listing files is the first thing you do in any real terminal.</p> </div> <div class="stage"> <div class="layer candle" id="l6">🕯️</div> <div class="layer toppings" id="l4">🍓🤍🍓</div> <div class="layer frost" id="l5"></div> <div class="layer sponge" id="l3"></div> <div class="layer frost" id="l2"></div> <div class="layer sponge" id="l1"></div> <div class="plate"></div> </div> <div class="term"> <div class="out" id="out">🍰 Welcome to Linux Cake! Nothing real runs here. 💡 Tip: Type 'help' anytime to see commands (just like real Linux!). You're in /kitchen. Type a command or tap a chip below.</div> <div class="in-row"> <span class="ok">$</span> <input id="inp" placeholder="type a command..." onkeydown="if(event.key==='Enter')send()" /> <button class="run" onclick="send()">Run ➤</button> </div> <div class="chips"> <button class="chip go" id="cGo" onclick="runStep()">▶ ls</button> <button class="chip" onclick="hint()">💡 hint</button> <button class="chip" onclick="run('help')">❓ help</button> <span class="dir" id="dir">/kitchen</span> </div> </div> <div class="done" id="done"> <h2 style="text-align:center;color:#3b5bdb;margin:8px 0;">🎉 YOUR CAKE IS BAKED!</h2> <p style="text-align:center;font-size:0.88rem;">You earned <b>SPRINKLES</b> — real commands to rice Linux IRL.</p> <div class="note">⚠️ Run these in your REAL terminal. Never paste commands you don't understand!</div> <div class="rice"><div class="r-top"><span>🖥️ 1. Fastfetch</span><button class="copy" onclick="cp('sudo apt install fastfetch && fastfetch',this)">Copy</button></div><div class="snip">sudo apt install fastfetch && fastfetch</div></div> <div class="rice"><div class="r-top"><span>🚀 2. Starship Prompt</span><button class="copy" onclick="cp('curl -sS https://starship.rs | sh',this)">Copy</button></div><div class="snip">curl -sS https://starship.rs | sh</div></div> <div class="rice"><div class="r-top"><span>🍰 3. Cake Prompt (PS1)</span><button class="copy" onclick="cp('echo \'PS1=\"🍰 \\u@\\h \\w \\$ \"\' >> ~/.bashrc && source ~/.bashrc',this)">Copy</button></div><div class="snip">echo 'PS1="🍰 \u@\h \w \$ "' >> ~/.bashrc && source ~/.bashrc</div></div> </div> </div> <script> const steps = [ { h: "See what's in the kitchen!", c: "ls", irl: "Why it matters IRL: Listing files is the first thing you do in any real terminal.", hint: "Type ls ('list') to see folders and files.", msg: "pantry/ recipes/ recipe.txt\n✅ Step 1 complete! Bottom sponge added!" }, { h: "Walk into the pantry", c: "cd pantry", irl: "Why it matters IRL: cd moves you between folders, like walking between rooms.", hint: "Type cd pantry to enter the pantry folder.", msg: "📁 Now in /kitchen/pantry\n✅ Step 2 complete! Pink frosting added!" }, { h: "Peek at the pantry shelves", c: "ls", irl: "Why it matters IRL: ls again — now you see the ingredients up close.", hint: "Type ls to inspect the pantry contents.", msg: "flour.txt sugar.txt eggs.txt butter.txt\n✅ Step 3 complete! Second sponge added!" }, { h: "Head back to the kitchen", c: "cd ..", irl: "Why it matters IRL: .. means 'parent folder' — the quick way back up.", hint: "Type cd .. (with a space before the two dots).", msg: "📁 Now in /kitchen\n✅ Step 4 complete! Strawberries & dollops added!" }, { h: "Read the secret recipe", c: "cat recipe.txt", irl: "Why it matters IRL: cat prints a file's contents — great for reading configs.", hint: "Type cat recipe.txt to read the recipe.", msg: "🍰 RECIPE: 1 cup flour, 2 eggs, 1/2 cup sugar, pinch of love\n✅ Step 5 complete! Top frosting added!" }, { h: "Bake the cake!", c: "./bake.sh", irl: "Why it matters IRL: Running a script is how real Linux automates tasks.", hint: "Type ./bake.sh to run the baking script.", msg: "🔥 Baking at 180C... Ding! Candle lit!\n🎉 Lesson complete! Scroll down for Sprinkles!" } ]; let idx = 0, cwd = "/kitchen"; const out = document.getElementById("out"), inp = document.getElementById("inp"); function log(t, cls="") { const d = document.createElement("div"); if(cls) d.className = cls; d.textContent = t; out.appendChild(d); out.scrollTop = out.scrollHeight; } function ui() { if (idx >= steps.length) { document.getElementById("badge").textContent = "Step 6/6"; document.getElementById("done").classList.add("on"); return; } const s = steps[idx]; document.getElementById("badge").textContent = `Step ${idx+1}/6`; document.getElementById("sNum").textContent = idx+1; document.getElementById("mHead").textContent = s.h; document.getElementById("sPill").textContent = s.c; document.getElementById("cGo").textContent = `▶ ${s.c}`; document.getElementById("irl").textContent = s.irl; document.getElementById("dir").textContent = cwd; } function runStep() { if (idx < steps.length) run(steps[idx].c); } function hint() { if (idx < steps.length) log(`💡 Hint: ${steps[idx].hint}`, "warn"); } function send() { const v = inp.value.trim(); if (!v) return; inp.value = ""; run(v); } function run(raw) { const c = raw.trim(); log(`${cwd} $ ${c}`); if (c === "help") { 
 
-  <!-- Main Workspace -->
-  <main class="desktop-grid">
-    <!-- Left Column: Recipe Quest + Live Cake Preview -->
-    <div class="left-stack">
-      <section class="window recipe-window">
-        <div class="window-header header-pink">
-          <div class="window-dots">
-            <span class="dot dot-yellow"></span>
-            <span class="dot dot-lime"></span>
-            <span class="dot dot-sky"></span>
-          </div>
-          <span class="window-title" id="recipe-window-title">📜 Banquet Recipe Card</span>
-          <span class="window-tag" id="recipe-window-tag">Level 1</span>
-        </div>
+Use code with caution.
 
-        <div class="window-body" id="quest-view">
-          <div class="step-badge" id="step-badge">STEP 1 OF 6 • ORIENTATION</div>
-          <h2 class="step-title" id="step-title">Look Around the Banquet Table</h2>
-          <p class="step-story" id="step-story">
-            Before tossing frosting, you need to know where you're standing! In Linux, every terminal session starts inside a folder. Let's check your location and peek at hidden ingredients.
-          </p>
+log("Commands:\n ls - list files\n cd - change folder ('cd ..' goes back)\n cat - read a file\n ./bake.sh - run baking script\n clear - clear screen\n💡 IRL Tip: Add '--help' to any real Linux command (e.g. 'ls --help')!", "info");
+return;
+}
+if (c === "clear") { out.innerHTML = ""; return; }
+if (idx < steps.length && c === steps[idx].c) {
+log(steps[idx].msg, "ok");
+document.getElementById(l${idx+1}).classList.add("on");
+if (c === "cd pantry") cwd = "/kitchen/pantry";
+if (c === "cd ..") cwd = "/kitchen";
+idx++; ui();
+} else { log(Not expected right now. Try '${steps[idx]?.c || "help"}' or tap 'hint'!, "warn"); }
+}
+function cp(t, b) { navigator.clipboard.writeText(t); b.textContent = "Copied!"; setTimeout(() => b.textContent = "Copy", 1500); }
+function resetGame() {
+idx = 0; cwd = "/kitchen"; out.innerHTML = "🍰 Reset! Type 'help' or tap 'ls' to start.";
+for (let i=1; i<=6; i++) document.getElementById(l${i}).classList.remove("on");
+document.getElementById("done").classList.remove("on"); ui();
+}
+ui();
 
-          <div class="middle-knowledge">
-            <strong>💡 The "Middle Knowledge":</strong>
-            <p id="step-explanation">
-              <code>pwd</code> stands for <em>Print Working Directory</em> (where am I?), and <code>ls -la</code> lists <em>all</em> files—even secret dotfiles starting with a dot (<code>.</code>).
-            </p>
-          </div>
-
-          <div class="task-box">
-            <div class="task-label">🎯 Your Turn — Type in the Terminal:</div>
-            <div class="command-checklist" id="command-checklist"></div>
-          </div>
-
-          <div class="recipe-actions">
-            <button class="btn btn-sky" id="hint-btn" onclick="pasteHint()">✨ Paste Next Command</button>
-            <button class="btn btn-yellow" id="recipe-card-btn" style="display:none;" onclick="openRecipeModal()">🎂 View Recipe Card</button>
-          </div>
-        </div>
-
-        <!-- Open Kitchen Free-Play View -->
-        <div class="window-body" id="freeplay-view" style="display:none;">
-          <div class="step-badge" style="background:#A3E635; color:#1E3A8A;">🎉 OPEN KITCHEN UNLOCKED</div>
-          <h2 class="step-title">Free-Play Sprinkle Lab</h2>
-          <p class="step-story">
-            Your cake is baked! Experiment freely in the terminal—your gentle <strong>"Oops!" Coach</strong> is active if you make a typo, and your live cake updates as you edit files.
-          </p>
-
-          <div class="middle-knowledge">
-            <strong>🧪 Fun Things to Try:</strong>
-            <ul class="freeplay-list">
-              <li><code>echo "rainbow hearts" >> sprinkles.txt</code> — Add more toppings</li>
-              <li><code>cat sprinkles.txt</code> — Read your full sprinkle mix</li>
-              <li><code>nano frosting.conf</code> — Switch frosting flavors anytime</li>
-              <li><code>./bake.sh</code> — Re-open & copy your Recipe Card</li>
-            </ul>
-          </div>
-
-          <div class="recipe-actions">
-            <button class="btn btn-yellow" onclick="openRecipeModal()">🎂 View Recipe Card</button>
-            <button class="btn btn-sky" onclick="resetQuest()">🔄 Replay Quest</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- Live Visual Cake Preview Widget -->
-      <section class="window cake-window">
-        <div class="window-header header-sky">
-          <div class="window-dots">
-            <span class="dot dot-pink"></span>
-            <span class="dot dot-yellow"></span>
-          </div>
-          <span class="window-title">🎂 Live Cake Preview</span>
-          <span class="window-tag" id="cake-stage-tag">Empty Table</span>
-        </div>
-        <div class="cake-stage">
-          <div class="cake-canvas" id="cake-canvas">
-            <!-- Candles -->
-            <div class="cake-candles" id="cake-candles">
-              <div class="candle"><span class="flame"></span></div>
-              <div class="candle"><span class="flame"></span></div>
-              <div class="candle"><span class="flame"></span></div>
-            </div>
-            <!-- Sprinkles Overlay -->
-            <div class="cake-sprinkles" id="cake-sprinkles"></div>
-            <!-- Frosting Layer -->
-            <div class="cake-frosting" id="cake-frosting">
-              <div class="frosting-drips">
-                <span></span><span></span><span></span><span></span><span></span><span></span>
-              </div>
-            </div>
-            <!-- Sponge Layer -->
-            <div class="cake-sponge" id="cake-sponge">
-              <div class="sponge-filling"></div>
-            </div>
-            <!-- Cake Plate -->
-            <div class="cake-plate" id="cake-plate"></div>
-          </div>
-          <div class="cake-caption" id="cake-caption">Run <code>pwd</code> & <code>ls -la</code> to set down your plate!</div>
-        </div>
-      </section>
-    </div>
-
-    <!-- Right Window: Frosting Terminal -->
-    <section class="window terminal-window" id="terminal-window">
-      <div class="window-header header-blue">
-        <div class="window-dots">
-          <span class="dot dot-pink"></span>
-          <span class="dot dot-yellow"></span>
-          <span class="dot dot-lime"></span>
-        </div>
-        <span class="window-title" style="color:#FFF9F2;">🧁 Frosting Terminal — bash</span>
-        <span class="window-tag" id="cwd-badge">~</span>
-      </div>
-
-      <!-- Gentle Oops Banner -->
-      <div class="oops-banner" id="oops-banner">
-        <span class="oops-splat">💥 Oops!</span>
-        <span id="oops-text">Missed the bowl a tiny bit — try <code>ls</code>!</span>
-      </div>
-
-      <div class="terminal-body" id="terminal-output" onclick="focusInput()">
-        <div class="welcome-ascii">
-  _     _                    ____      _        
- | |   (_)_ __  _   ___  __ / ___|__ _| | _____ 
- | |   | | '_ \| | | \ \/ /| |   / _` | |/ / _ \
- | |___| | | | | |_| |>  < | |__| (_| |   <  __/
- |_____|_|_| |_|\__,_/_/\_\ \____\__,_|_|\_\___|
-        </div>
-        <div class="term-line info">✨ Welcome to the Neverland Kitchen! Type commands below to bake your OS.</div>
-        <div class="term-line muted">Tip: Type <code>help</code> anytime or click "Paste Next Command" on the left.</div>
-        <br>
-      </div>
-
-      <div class="terminal-input-row" onclick="focusInput()">
-        <span class="prompt" id="terminal-prompt">baker@linuxcake ~ 🧁 $</span>
-        <input type="text" id="terminal-input" autocomplete="off" spellcheck="false" placeholder="type a command here..." autofocus>
-      </div>
-
-      <!-- Inline Nano Editor Overlay -->
-      <div class="nano-overlay" id="nano-overlay" style="display:none;">
-        <div class="nano-bar">
-          <span>GNU nano 7.2</span>
-          <span id="nano-filename">frosting.conf</span>
-          <span>Modified</span>
-        </div>
-        <div class="nano-preset-bar">
-          <span>Quick Flavor Presets:</span>
-          <button type="button" class="preset-chip" onclick="applyFlavorPreset('hook-chaos')">🌈 Hook Chaos</button>
-          <button type="button" class="preset-chip" onclick="applyFlavorPreset('bubblegum-moon')">🌙 Bubblegum Moon</button>
-          <button type="button" class="preset-chip" onclick="applyFlavorPreset('electric-sky')">⭐ Electric Sky</button>
-        </div>
-        <textarea id="nano-textarea" spellcheck="false"></textarea>
-        <div class="nano-help">
-          <button type="button" class="nano-btn" onclick="saveNano()">^O Save & Apply Frosting</button>
-          <button type="button" class="nano-btn nano-cancel" onclick="closeNano()">^X Exit</button>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Ko-fi Creator Tip Banner -->
-  <footer class="kofi-banner">
-    <a href="https://ko-fi.com/byskate" target="_blank" rel="noopener noreferrer">
-      💖 LIKE THIS? TIPPING THE CREATOR HELPS HER MAINTAIN AND MAKE MORE (ko-fi.com/byskate) ✨
-    </a>
-  </footer>
-
-  <!-- Shareable Recipe Card Modal -->
-  <div class="modal-backdrop" id="recipe-modal" style="display:none;">
-    <div class="recipe-modal-card">
-      <div class="modal-header">
-        <span>🎂 YOUR LINUX CAKE RECIPE CARD</span>
-        <button class="close-modal" onclick="closeRecipeModal()">✕</button>
-      </div>
-      <div class="modal-content">
-        <p class="modal-intro">You built your environment from scratch! Copy your custom sprinkle config or share your build:</p>
-        <pre class="recipe-code" id="recipe-export-code"></pre>
-        <div class="modal-actions">
-          <button class="btn btn-pink" onclick="copyRecipe()">📋 Copy Recipe Config</button>
-          <button class="btn btn-lime" onclick="closeRecipeModal()">🧁 Keep Playing in Open Kitchen</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script src="script.js"></script>
+  </script>
 </body>
 </html>
