@@ -160,7 +160,7 @@ function renderQuestUI() {
   document.getElementById("recipe-window-tag").textContent = `Level ${currentStep + 1}`;
   document.getElementById("step-badge").textContent = step.badge;
   document.getElementById("step-title").textContent = step.title;
-  document.getElementById("step-story").textContent = step.story;
+  document.getElementById("step-story").innerHTML = step.story;
   document.getElementById("step-explanation").innerHTML = step.explanation;
 
   const list = document.getElementById("command-checklist");
@@ -309,7 +309,11 @@ function handleCommand(raw) {
   } else if (trimmed.includes(">>")) {
     const parts = trimmed.split(">>");
     const rawText = parts[0].replace(/^echo\s+/, "").replace(/^["']|["']$/g, "").trim();
-    const targetFile = parts[1].trim();
+    const targetFile = (parts[1] || "").trim();
+    if (!targetFile) {
+      showOops('Tell <code>&gt;&gt;</code> which file to toss sprinkles into, like <code>echo "stars, moons, pearls" &gt;&gt; sprinkles.txt</code>!');
+      return;
+    }
     if (!dirNode.children[targetFile]) {
       dirNode.children[targetFile] = { type: "file", content: "", executable: false };
     }
